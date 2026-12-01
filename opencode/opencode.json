@@ -6,6 +6,11 @@
         "type": "local",
         "command": ["uv", "--directory", "$HOME/.bin/blender-mcp/mcp", "run", "blender-mcp"],
         "enabled": false
+    },
+    "penpot": {
+        "type": "remote",
+        "url": "https://design.penpot.app/mcp/stream",
+        "enabled": false
     }
   },
   "provider": {
@@ -14,8 +19,5 @@
         "openrouter/free": {}
       }
     }
-  },
-  "tabs": {
-    "mode": "off"
   }
 }
