@@ -18,6 +18,51 @@
       "models": {
         "openrouter/free": {}
       }
+    },
+    "litellm": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "LiteLLM",
+      "options": {
+        "baseURL": "http://litellm.prod.sit.svc.odj.cloud/v1"
+      },
+      "models": {
+        "gemini-4-hydrogen": {
+          "name": "Gemini 4 Hydrogen",
+          "reasoning": true,
+          "temperature": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+                "text",
+                "image",
+                "video",
+                "audio",
+                "pdf"
+            ],
+            "output": [
+                "text"
+            ]
+          }
+        },
+        "gemini-4-carbon": {
+          "name": "Gemini 4 Carbon",
+          "reasoning": true,
+          "temperature": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+                "text",
+                "image",
+                "video",
+                "audio",
+                "pdf"
+            ],
+            "output": [
+                "text"
+            ]
+          }
+        }
+      }
     }
   }
 }
