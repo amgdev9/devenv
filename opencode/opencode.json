@@ -23,7 +23,7 @@
       "npm": "@ai-sdk/openai-compatible",
       "name": "LiteLLM",
       "options": {
-        "baseURL": "http://litellm.prod.sit.svc.odj.cloud/v1"
+        "baseURL": "https://litellm.prod.sit.svc.odj.cloud/v1"
       },
       "models": {
         "gemini-4-hydrogen": {
