@@ -1,18 +1,25 @@
-FROM debian:latest
-ENV DEBIAN_FRONTEND=noninteractive
-RUN apt-get update \
+FROM archlinux:latest
+
+RUN pacman -Syu --noconfirm \
+    && pacman -S --noconfirm --needed \
+        bash \
+        git \
+        git-lfs \
+        curl \
+        gcc \
+        wget \
+        ripgrep \
+        unzip \
+        pipewire \
+        neovim \
+        tree-sitter-cli \
+        file \
+        ca-certificates \
     && useradd -m -s /bin/bash amgdev \
     && mkdir -p /home/amgdev/.config \
-    && mkdir -p /home/amgdev/.bin \
-    && apt-get install -y git git-lfs curl gcc wget ripgrep nodejs unzip \
-    && apt-get install -y pipewire-bin --no-install-recommends \
-    && wget https://github.com/tree-sitter/tree-sitter/releases/latest/download/tree-sitter-cli-linux-x64.zip \
-    && unzip tree-sitter-cli-linux-x64.zip \
-    && mv tree-sitter /home/amgdev/.bin \
-    && rm tree-sitter-cli-linux-x64.zip \
-    && wget https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz \
-    && tar -xzvf nvim-linux-x86_64.tar.gz --strip-components=1 -C /usr/local \
-    && rm nvim-linux-x86_64.tar.gz \
+        /home/amgdev/.bin \
+        /home/amgdev/.local/share/opencode \
+        /home/amgdev/.config/opencode \
     && git clone https://github.com/amgdev9/devenv /home/amgdev/devenv \
     && cp -r /home/amgdev/devenv/nvim-code /home/amgdev/.config \
     && cp -r /home/amgdev/devenv/nvim-debugger /home/amgdev/.config \
@@ -20,8 +27,6 @@ RUN apt-get update \
     && cp -f /home/amgdev/devenv/.bashrc /home/amgdev/.bashrc \
     && cp -f /home/amgdev/devenv/.inputrc /home/amgdev/.inputrc \
     && mv /home/amgdev/devenv/devenvs /root \
-    && mkdir -p /home/amgdev/.local/share/opencode \
-    && mkdir -p /home/amgdev/.config/opencode \
     && chown -R amgdev:amgdev /home/amgdev \
     && su - amgdev -c "\
         curl -fsSL https://opencode.ai/v2/install | bash && \
@@ -36,6 +41,7 @@ RUN apt-get update \
 COPY .git-credentials /home/amgdev/.git-credentials
 COPY opencode-auth.json /home/amgdev/.local/share/opencode/auth.json
 
-USER amgdev 
+USER amgdev
 WORKDIR /home/amgdev/workspace
+
 CMD ["bash"]
