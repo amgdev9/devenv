@@ -1,4 +1,4 @@
-source /etc/bash_completion.d/git-prompt
+source /usr/share/git/git-prompt.sh
 
 export PATH=$PATH:$HOME/devenv/scripts
 export PATH=$PATH:$HOME/.bin
